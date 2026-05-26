@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Global color variables and semantic helpers */
+:root{
+	--color-primary: #f53003; /* primary accent */
+	--color-primary-600: #d42a00; /* hover / darken */
+	--color-dark: #1b1b18; /* main dark text / bg */
+	--color-bg: #FDFDFC; /* page background */
+	--color-muted: #706f6c; /* secondary text */
+	--color-surface: #fff2f2; /* subtle surface */
+}
+
+@media (prefers-color-scheme: dark){
+	:root{
+		--color-bg: #0a0a0a;
+		--color-dark: #EDEDEC;
+		--color-surface: #1D0002;
+	}
+}
+
+/* Semantic utility classes */
+.bg-primary{background-color:var(--color-primary)!important}
+.text-primary{color:var(--color-primary)!important}
+.bg-surface{background-color:var(--color-surface)!important}
+.text-dark{color:var(--color-dark)!important}
+.bg-app{background-color:var(--color-bg)!important}
+.text-muted{color:var(--color-muted)!important}
+
+/* Override frequently used Tailwind arbitrary hex utilities so existing markup adopts the new palette */
+[class*="bg-[#f53003]"]{background-color:var(--color-primary)!important}
+[class*="text-[#f53003]"]{color:var(--color-primary)!important}
+[class*="bg-[#FDFDFC]"]{background-color:var(--color-bg)!important}
+[class*="text-[#1b1b18]"]{color:var(--color-dark)!important}
+[class*="bg-[#1b1b18]"]{background-color:var(--color-dark)!important}
+[class*="bg-[#fff2f2]"]{background-color:var(--color-surface)!important}
+[class*="dark:text-[#FF4433]"]{color:var(--color-primary-600)!important}
+
+/* Dark mode: ensure semantic classes flip appropriately */
+.dark .bg-app{background-color:var(--color-bg)!important}
+.dark .text-dark{color:var(--color-dark)!important}
